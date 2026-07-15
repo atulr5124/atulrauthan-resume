@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atul Rauthan, Enterprise Architect</title>
+<meta name="description" content="Atul Rauthan, Enterprise Architect. 12 years designing SAP and OpenText ECM platforms for 8,000+ users across APAC, EMEA, and the Americas.">
+<meta name="author" content="Atul Rauthan">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eff1f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1215" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Atul Rauthan, Enterprise Architect">
+<meta property="og:description" content="Atul Rauthan, Enterprise Architect. 12 years designing SAP and OpenText ECM platforms for 8,000+ users across APAC, EMEA, and the Americas.">
+<style>
+  /* ── Tokens ──────────────────────────────────────────────
+     Light: cool drafting paper, annotation-rust accent.
+     Dark:  cool near-black ground; accent lifted and slightly
+            desaturated so it stays warm without glowing.
+     Every pair below is checked to WCAG AA on its own ground. */
+  :root {
+    --paper:       #eff1f2;
+    --surface:     #e5e8ea;   /* recessed band */
+    --ink:         #16191c;
+    --ink-2:       #5c6469;
+    --rule:        #d5d9dc;
+    --accent:      #ad3f1b;
+    --accent-soft: rgba(173, 63, 27, 0.09);
+    --accent-ink:  #ffffff;
+
+    --sans: ui-sans-serif, -apple-system, "Segoe UI Variable Display", "Segoe UI",
+            "Helvetica Neue", Arial, system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", "Roboto Mono",
+            Menlo, Consolas, monospace;
+
+    --r: 3px;
+    --field: 1140px;
+    --rail: 14rem;
+    --nav-h: 64px;
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Dark palette, defined once and reused by all three selectors below. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:       #0f1215;
+      --surface:     #171b1f;  /* in dark, elevation reads lighter */
+      --ink:         #e6e9eb;  /* not pure white: cuts halation */
+      --ink-2:       #98a0a6;
+      --rule:        #2a3036;
+      --accent:      #e8734a;
+      --accent-soft: rgba(232, 115, 74, 0.13);
+      --accent-ink:  #12100f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:       #0f1215;
+    --surface:     #171b1f;
+    --ink:         #e6e9eb;
+    --ink-2:       #98a0a6;
+    --rule:        #2a3036;
+    --accent:      #e8734a;
+    --accent-soft: rgba(232, 115, 74, 0.13);
+    --accent-ink:  #12100f;
+  }
+
+  /* ── Base ───────────────────────────────────────────────── */
+  /* Own the box model rather than depend on the host reset: without this
+     .field's width:100% + padding overflows the viewport on narrow screens. */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;                 /* UA default insets the full-bleed bands */
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-synthesis-weight: none;
+    transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+  }
+
+  /* list-style:none does not remove a ul's padding-inline-start;
+     without this every list sits indented from its own heading. */
+  ul { padding: 0; margin: 0; }
+
+  /* Clear the sticky nav when a nav link jumps to a section. */
+  section[id], header[id] { scroll-margin-top: var(--nav-h); }
+
+  .field {
+    width: 100%;
+    max-width: var(--field);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) { .field { padding-inline: 3rem; } }
+
+  a { color: inherit; }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--r);
+  }
+
+  .anno {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; line-height: 1.05; }
+
+  /* ── Nav ────────────────────────────────────────────────── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+  }
+  /* Hairline is a layer, not a border, so scroll can fade it in cheaply. */
+  .nav::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: var(--rule);
+    opacity: 1;
+  }
+  .nav-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: 100%;
+  }
+  .nav-mark {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-mark::after {
+    content: "";
+    display: inline-block;
+    width: 5px; height: 5px;
+    margin-left: 0.5rem;
+    background: var(--accent);
+    vertical-align: 2px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-links { display: none; gap: 1.75rem; align-items: center; }
+  @media (min-width: 860px) { .nav-links { display: flex; } }
+  .nav-links a {
+    font-size: 0.8125rem;
+    text-decoration: none;
+    color: var(--ink-2);
+    white-space: nowrap;
+    padding-block: 0.25rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .nav-links a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+  /* Theme switch: reads as an instrument toggle, not a sun/moon glyph. */
+  .switch {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+  }
+  .switch-opt {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1;
+    padding: 0.4375rem 0.5rem;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .switch-opt:hover { color: var(--ink); }
+  .switch-opt[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ── Hero ───────────────────────────────────────────────── */
+  .hero { padding-block: 4.5rem 4rem; }
+  @media (min-width: 768px) { .hero { padding-block: 6rem 5.5rem; } }
+
+  .hero-grid { display: grid; gap: 3rem; }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.55fr 1fr; gap: 4rem; align-items: end; }
+  }
+
+  .hero-role { color: var(--accent); margin: 0 0 1.25rem; }
+  .hero-name {
+    font-size: clamp(2.75rem, 8vw, 4.75rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    margin: 0 0 1.5rem;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2.2vw, 1.1875rem);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 46ch;
+    margin: 0 0 2.25rem;
+  }
+  .hero-sub b { color: var(--ink); font-weight: 600; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding-inline: 1.25rem;
+    border-radius: var(--r);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.15s var(--ease), background-color 0.25s var(--ease),
+                border-color 0.25s var(--ease), color 0.25s var(--ease);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+  .btn-ghost { border-color: var(--rule); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  .facts { display: grid; border-top: 2px solid var(--ink); }
+  .fact {
+    display: grid;
+    gap: 0.375rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fact-val { font-size: 0.9375rem; font-weight: 500; line-height: 1.4; }
+
+  /* ── Figures ────────────────────────────────────────────── */
+  .figures {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+    padding-block: 3.5rem;
+    transition: background-color 0.3s var(--ease);
+  }
+  .fig-grid { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .fig-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .fig-num {
+    font-family: var(--mono);
+    font-size: clamp(2rem, 5vw, 2.875rem);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    margin: 0 0 0.75rem;
+  }
+  .fig-pre, .fig-post { color: var(--accent); }
+  .fig-val { display: inline-block; text-align: left; }
+  .fig-cap { font-size: 0.875rem; color: var(--ink-2); line-height: 1.45; max-width: 22ch; margin: 0; }
+
+  /* ── Section shell ──────────────────────────────────────── */
+  .band { padding-block: 5rem; }
+  @media (min-width: 768px) { .band { padding-block: 6.5rem; } }
+  .band + .band { border-top: 1px solid var(--rule); }
+
+  .band-head {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 650;
+    margin: 0 0 3rem;
+  }
+
+  /* ── Experience ─────────────────────────────────────────── */
+  .roles { display: grid; gap: 3.5rem; }
+  @media (min-width: 900px) { .roles { gap: 4.5rem; } }
+
+  .role { display: grid; gap: 1.25rem; }
+  @media (min-width: 900px) {
+    .role { grid-template-columns: var(--rail) 1fr; gap: 3.5rem; }
+    /* align-self:start gives sticky room to travel; without it the rail
+       stretches the full row height and never moves. */
+    .role-rail {
+      position: sticky;
+      top: calc(var(--nav-h) + 1.5rem);
+      align-self: start;
+    }
+  }
+
+  .role-rail { display: grid; gap: 0.375rem; align-content: start; }
+  @media (min-width: 900px) {
+    .role-rail { padding-top: 0.5rem; border-top: 2px solid var(--accent); }
+  }
+  .role-org { font-size: 1rem; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+  .role-title { font-size: 1.375rem; font-weight: 600; margin: 0 0 1.25rem; }
+
+  .duties { display: grid; gap: 0.875rem; list-style: none; }
+  .duties li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 68ch;
+  }
+  .duties li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 8px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .duties b { color: var(--ink); font-weight: 600; }
+
+  /* ── Capabilities ───────────────────────────────────────── */
+  .caps { display: grid; gap: 2.75rem; }
+  @media (min-width: 768px) { .caps { grid-template-columns: repeat(2, 1fr); gap: 3rem 4rem; } }
+
+  .cap-name {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    margin: 0 0 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+  .tags li {
+    font-size: 0.8125rem;
+    line-height: 1;
+    padding: 0.5rem 0.6875rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    color: var(--ink-2);
+  }
+  .tags li.key {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* ── Credentials ────────────────────────────────────────── */
+  .creds { display: grid; gap: 2.5rem; }
+  @media (min-width: 768px) { .creds { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .cred-list { display: grid; gap: 1rem; list-style: none; }
+  .cred-item { display: grid; gap: 0.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .cred-title { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+  .cred-meta { font-size: 0.875rem; color: var(--ink-2); }
+
+  /* ── Contact ────────────────────────────────────────────── */
+  .contact { background: var(--surface); border-top: 1px solid var(--rule); transition: background-color 0.3s var(--ease); }
+  .contact-grid { display: grid; gap: 3rem; }
+  @media (min-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr auto; gap: 4rem; align-items: center; }
+  }
+  .contact-head { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 650; margin: 0 0 1rem; }
+  .contact-sub { color: var(--ink-2); max-width: 44ch; margin: 0 0 2rem; font-size: 1rem; }
+
+  .channels { display: grid; min-width: min(100%, 22rem); }
+  .channel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 0.9375rem;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    transition: color 0.25s var(--ease);
+  }
+  .channel:first-child { border-top: 2px solid var(--ink); }
+  .channel:hover { color: var(--accent); }
+  .channel-val { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); }
+  .channel:hover .channel-val { color: var(--accent); }
+
+  .foot {
+    padding-block: 2rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  /* ── Motion ─────────────────────────────────────────────── */
+
+  /* Entry reveal. Content is visible by default and only hides once JS has
+     committed to revealing it, so no-JS (or a dead observer) can never leave
+     the page blank. The .js-reveal hook is set by script before first paint. */
+  .js-reveal .rise { opacity: 0; transform: translateY(18px); }
+  .js-reveal .rise.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    transition-delay: var(--d, 0ms);
+  }
+
+  /* Scroll-driven layer. Native timelines only: no scroll listeners, no rAF.
+     Parallax lives on wrapper layers so it never fights .rise transforms. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .hero-copy {
+        animation: lift-far linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+        will-change: transform, opacity;
+      }
+      .facts-layer {
+        animation: lift-near linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+        will-change: transform, opacity;
+      }
+    }
+    @supports (animation-timeline: scroll()) {
+      .nav::after {
+        animation: nav-rule linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 90px;
+      }
+    }
+  }
+
+  /* Hero copy recedes faster than the fact panel: parallax depth on exit. */
+  @keyframes lift-far  { to { transform: translateY(-68px); opacity: 0; } }
+  @keyframes lift-near { to { transform: translateY(-26px); opacity: 0.15; } }
+  @keyframes nav-rule  { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js-reveal .rise, .js-reveal .rise.in { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ── Print: recruiters save to PDF ──────────────────────── */
+  @media print {
+    :root, :root[data-theme="dark"] {
+      --paper: #fff; --surface: #fff; --ink: #000;
+      --ink-2: #333; --rule: #bbb; --accent: #000; --accent-soft: transparent;
+    }
+    .nav, .cta-row, .btn, .switch { display: none !important; }
+    .band, .hero, .figures { padding-block: 1.25rem !important; break-inside: avoid; }
+    .role, .fig, .cred-item { break-inside: avoid; }
+    .role-rail { position: static !important; }
+    .hero-copy, .facts-layer { animation: none !important; transform: none !important; opacity: 1 !important; }
+    .rise { opacity: 1 !important; transform: none !important; }
+    body { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<script>
+  /* Runs before the content parses, so neither decision can flash:
+     1. a saved theme is stamped before first paint (no light-flash on a
+        dark-mode reload);
+     2. .js-reveal is set before .rise elements exist, so they are never
+        painted visible and then hidden. */
+  (function () {
+    var r = document.documentElement;
+    try {
+      var t = localStorage.getItem("ar-theme");
+      if (t === "dark" || t === "light") r.dataset.theme = t;
+    } catch (e) { /* private mode: fall through to system preference */ }
+    try {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          "IntersectionObserver" in window) {
+        r.classList.add("js-reveal");
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<nav class="nav">
+  <div class="field nav-in">
+    <a class="nav-mark" href="#top">Atul Rauthan</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#impact">Impact</a>
+        <a href="#experience">Experience</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="switch" role="group" aria-label="Colour theme">
+        <button type="button" class="switch-opt" data-set="light" aria-pressed="false">Light</button>
+        <button type="button" class="switch-opt" data-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <header class="hero">
+    <div class="field hero-grid">
+      <div class="hero-copy">
+        <p class="anno hero-role rise">Enterprise Architect</p>
+        <h1 class="hero-name rise" style="--d:60ms">Atul Rauthan</h1>
+        <p class="hero-sub rise" style="--d:120ms">
+          12 years designing SAP and OpenText ECM platforms for <b>8,000+ users</b>
+          across APAC, EMEA, and the Americas.
+        </p>
+        <div class="cta-row rise" style="--d:180ms">
+          <a class="btn btn-primary" href="mailto:atulrauthan7@gmail.com">Email Atul</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/atulrauthan" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="facts-layer">
+        <div class="facts rise" style="--d:240ms">
+          <div class="fact">
+            <span class="anno">Current</span>
+            <span class="fact-val">Principal Analyst, Air Products</span>
+          </div>
+          <div class="fact">
+            <span class="anno">Based</span>
+            <span class="fact-val">Dehradun, India</span>
+          </div>
+          <div class="fact">
+            <span class="anno">Depth</span>
+            <span class="fact-val">SAP, OpenText Extended ECM, Azure</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="figures" id="impact">
+    <div class="field fig-grid">
+      <div class="fig rise">
+        <p class="fig-num"><span class="fig-val" data-to="12">12</span><span class="fig-post">+</span></p>
+        <p class="fig-cap">Years across architecture, delivery, and consulting</p>
+      </div>
+      <div class="fig rise" style="--d:80ms">
+        <p class="fig-num"><span class="fig-val" data-to="8000" data-comma="1">8,000</span><span class="fig-post">+</span></p>
+        <p class="fig-cap">Users served by systems he architected</p>
+      </div>
+      <div class="fig rise" style="--d:160ms">
+        <p class="fig-num"><span class="fig-pre">$</span><span class="fig-val" data-to="40">40</span><span class="fig-post">K</span></p>
+        <p class="fig-cap">Under budget on a $330K program, a 12% saving</p>
+      </div>
+      <div class="fig rise" style="--d:240ms">
+        <p class="fig-num"><span class="fig-val" data-to="80">80</span><span class="fig-post">TB</span></p>
+        <p class="fig-cap">Document store migrated with zero unplanned downtime</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="experience">
+    <div class="field">
+      <h2 class="band-head rise">Experience</h2>
+
+      <div class="roles">
+
+        <article class="role rise">
+          <div class="role-rail">
+            <span class="role-org">Air Products</span>
+            <span class="anno">Jun 2023 to now</span>
+            <span class="anno">Pune, remote</span>
+          </div>
+          <div class="role-body">
+            <h3 class="role-title">Principal Analyst</h3>
+            <ul class="duties">
+              <li>Architected <b>Supplier Exchange</b>, a multi-party collaboration platform joining OpenText Extended ECM to third-party systems. It serves 7,000+ users (2,000 internal, 5,000 external vendors) and removed 8+ hours of manual document tracking per user each week.</li>
+              <li>Delivered that program <b>$40K under budget</b>: $290K actual against $330K approved, through disciplined scope management and vendor negotiation.</li>
+              <li>Leading the upgrade of OpenText Extended ECM from v21.4 to v25.1 across a <b>4TB database and 80TB+ document store</b> for 8,000+ users, executing the weekend cutover with zero unplanned downtime.</li>
+              <li>Designed a contract management solution for engineering construction work packages, improving transmittal accuracy, audit trails, and vendor compliance governance.</li>
+              <li>Directed the Content Management for Mobile rollout, covering Intune/MDM and Azure Entra ID device access with the IT security team, plus OTDS integration for enterprise and field teams.</li>
+              <li>Prototyping AI-augmented workflow design in <b>Microsoft Copilot Studio</b>, building agents with custom topics, connectors, and API integrations for ECM processes. Mentors junior architects and analysts.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role rise">
+          <div class="role-rail">
+            <span class="role-org">Mphasis</span>
+            <span class="anno">May 2021 to Jun 2023</span>
+            <span class="anno">Bangalore</span>
+          </div>
+          <div class="role-body">
+            <h3 class="role-title">Delivery Module Lead</h3>
+            <ul class="duties">
+              <li>Led the EMEA implementation of OpenText Extended ECM v21.2 end to end, managing a <b>5-member global delivery team</b> and finishing ahead of schedule.</li>
+              <li>Designed a PeopleSoft to Content Server synchronisation framework that cut manual effort by <b>80%</b>, saving 10+ hours per person weekly with full data integrity.</li>
+              <li>Established monitoring and onboarding protocols that halved junior analyst ramp-up time and improved database query performance by 25%.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role rise">
+          <div class="role-rail">
+            <span class="role-org">Causeway Technologies</span>
+            <span class="anno">Sep 2018 to May 2021</span>
+            <span class="anno">Bangalore</span>
+          </div>
+          <div class="role-body">
+            <h3 class="role-title">Senior ECM Consultant</h3>
+            <ul class="duties">
+              <li>Led three major Content Server upgrades using hybrid and in-place strategies, keeping operational disruption minimal across enterprise client deployments.</li>
+              <li>Automated construction workflow approvals with custom forms, notifications, and e-signature integration, shortening approval cycles and strengthening regulatory compliance.</li>
+              <li>Ran data centre migrations and database performance tuning, with measurable gains in system response times across client environments.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role rise">
+          <div class="role-rail">
+            <span class="role-org">Avaali Solutions</span>
+            <span class="anno">Sep 2016 to Sep 2018</span>
+            <span class="anno">Bangalore</span>
+          </div>
+          <div class="role-body">
+            <h3 class="role-title">ECM Consultant</h3>
+            <ul class="duties">
+              <li>Built Web Reports and Live Reports for process automation and compliance tracking, improving governance visibility across enterprise content systems.</li>
+              <li>Developed a mobile application in Ionic with .NET APIs for real-time SAP data access, lifting field team productivity and data accuracy.</li>
+              <li>Implemented custom Content Server modules integrating SAP-linked data to extend enterprise content functionality.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role rise">
+          <div class="role-rail">
+            <span class="role-org">Accenture</span>
+            <span class="anno">Nov 2013 to Sep 2016</span>
+            <span class="anno">Bangalore</span>
+          </div>
+          <div class="role-body">
+            <h3 class="role-title">Application Development Analyst</h3>
+            <ul class="duties">
+              <li>Automated metadata management and system monitoring with PowerShell, cutting manual overhead and improving reliability.</li>
+              <li>Delivered enhancements to Content Server, Brava, and Template Workspace, improving operational compliance across client deployments.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="capabilities">
+    <div class="field">
+      <h2 class="band-head rise">Capabilities</h2>
+      <div class="caps">
+
+        <div class="cap rise">
+          <h3 class="cap-name">Architecture and platforms</h3>
+          <ul class="tags">
+            <li class="key">Enterprise Architecture</li>
+            <li class="key">OpenText Extended ECM</li>
+            <li class="key">SAP</li>
+            <li>Solution Design</li>
+            <li>Digital Transformation</li>
+            <li>System Integration</li>
+            <li>Microsoft 365</li>
+          </ul>
+        </div>
+
+        <div class="cap rise" style="--d:80ms">
+          <h3 class="cap-name">Cloud and infrastructure</h3>
+          <ul class="tags">
+            <li class="key">Azure VM Management</li>
+            <li>AWS EC2</li>
+            <li>Cloud Storage</li>
+            <li>Monitoring and Alerting</li>
+            <li>SSL and Server Certificates</li>
+            <li>Azure Entra ID</li>
+            <li>Intune / MDM</li>
+          </ul>
+        </div>
+
+        <div class="cap rise" style="--d:160ms">
+          <h3 class="cap-name">AI and emerging technology</h3>
+          <ul class="tags">
+            <li class="key">Copilot Studio</li>
+            <li>Agents and Topics</li>
+            <li>Connectors</li>
+            <li>Generative AI Fundamentals</li>
+            <li>Prompt Engineering</li>
+            <li>Responsible AI</li>
+          </ul>
+        </div>
+
+        <div class="cap rise" style="--d:240ms">
+          <h3 class="cap-name">Integration and development</h3>
+          <ul class="tags">
+            <li>REST API</li>
+            <li>.NET</li>
+            <li>OScript</li>
+            <li>JavaScript</li>
+            <li>SQL Server</li>
+            <li>OTDS</li>
+            <li>Appworks Gateway</li>
+          </ul>
+        </div>
+
+        <div class="cap rise">
+          <h3 class="cap-name">Delivery and leadership</h3>
+          <ul class="tags">
+            <li class="key">Budget Ownership</li>
+            <li>Agile Delivery</li>
+            <li>Project Management</li>
+            <li>Cross-functional Leadership</li>
+            <li>Stakeholder Management</li>
+          </ul>
+        </div>
+
+        <div class="cap rise" style="--d:80ms">
+          <h3 class="cap-name">Governance and compliance</h3>
+          <ul class="tags">
+            <li>Risk Management</li>
+            <li>Quality Assurance</li>
+            <li>Regulatory Compliance</li>
+            <li>Document Governance</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="credentials">
+    <div class="field">
+      <h2 class="band-head rise">Credentials</h2>
+      <div class="creds">
+        <div class="rise">
+          <p class="anno" style="margin:0 0 1rem">Certifications</p>
+          <ul class="cred-list">
+            <li class="cred-item">
+              <span class="cred-title">Azure AI Fundamentals</span>
+              <span class="cred-meta">Microsoft AI-900</span>
+            </li>
+            <li class="cred-item">
+              <span class="cred-title">AI Transformation Leader</span>
+              <span class="cred-meta">Microsoft AB-731</span>
+            </li>
+          </ul>
+        </div>
+        <div class="rise" style="--d:100ms">
+          <p class="anno" style="margin:0 0 1rem">Education</p>
+          <ul class="cred-list">
+            <li class="cred-item">
+              <span class="cred-title">B.Tech, Electrical and Electronics Engineering</span>
+              <span class="cred-meta">Graphic Era University, Dehradun. 2009 to 2013</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="field contact-grid">
+      <div class="rise">
+        <h2 class="contact-head">Open to architecture roles</h2>
+        <p class="contact-sub">
+          Hiring for an enterprise architecture or transformation lead? Start here.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:atulrauthan7@gmail.com">Email Atul</a>
+          <button class="btn btn-ghost" id="copy" type="button" data-label="Copy address">Copy address</button>
+        </div>
+      </div>
+
+      <div class="channels rise" style="--d:100ms">
+        <a class="channel" href="mailto:atulrauthan7@gmail.com">
+          <span class="anno">Email</span>
+          <span class="channel-val">atulrauthan7@gmail.com</span>
+        </a>
+        <a class="channel" href="https://linkedin.com/in/atulrauthan" target="_blank" rel="noopener">
+          <span class="anno">LinkedIn</span>
+          <span class="channel-val">/in/atulrauthan</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="foot">
+        <span class="anno">Atul Rauthan, Enterprise Architect</span>
+        <span class="anno">Dehradun, India</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ── Theme switch ───────────────────────────────────────
+       Stamps data-theme on :root, the same hook the host's own
+       toggle uses, so the two cooperate rather than fight. */
+    var KEY = "ar-theme";
+    var opts = document.querySelectorAll(".switch-opt");
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function activeTheme() {
+      return root.dataset.theme || (media.matches ? "dark" : "light");
+    }
+    function paint() {
+      var t = activeTheme();
+      opts.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.set === t));
+      });
+    }
+
+    try {
+      var saved = localStorage.getItem(KEY);
+      if (saved === "dark" || saved === "light") root.dataset.theme = saved;
+    } catch (e) { /* private mode: fall back to system preference */ }
+
+    opts.forEach(function (b) {
+      b.addEventListener("click", function () {
+        root.dataset.theme = b.dataset.set;
+        try { localStorage.setItem(KEY, b.dataset.set); } catch (e) {}
+        paint();
+      });
+    });
+
+    // Keep the switch honest if the theme changes from outside this page.
+    new MutationObserver(paint).observe(root, {
+      attributes: true, attributeFilter: ["data-theme"]
+    });
+    if (media.addEventListener) media.addEventListener("change", paint);
+    paint();
+
+    /* ── Entry reveal ─────────────────────────────────────── */
+    var items = document.querySelectorAll(".rise");
+    var animate = !reduce && "IntersectionObserver" in window;
+    var ioFired = false;
+
+    if (animate) {
+      // Only now is it safe to hide: script is running and IO exists.
+      root.classList.add("js-reveal");
+
+      var io = new IntersectionObserver(function (entries) {
+        ioFired = true;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    /* ── Figure count-up ──────────────────────────────────
+       The numbers are the pitch, so they get the one flourish.
+       Markup ships the final value, so no-JS shows real figures. */
+    var vals = document.querySelectorAll(".fig-val");
+
+    function format(n, comma) {
+      return comma ? n.toLocaleString("en-US") : String(n);
+    }
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function countUp(el) {
+      var to = parseInt(el.dataset.to, 10);
+      var comma = el.dataset.comma === "1";
+      var start = null;
+      var dur = 1100;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        el.textContent = format(Math.round(easeOutCubic(p) * to), comma);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function settle(el) {
+      el.textContent = format(parseInt(el.dataset.to, 10), el.dataset.comma === "1");
+    }
+
+    if (animate) {
+      // Lock each slot to its final width first, so the trailing
+      // "+" / "K" / "TB" does not shift while the digits climb.
+      vals.forEach(function (el) {
+        el.style.minWidth = el.getBoundingClientRect().width + "px";
+        el.textContent = "0";
+      });
+      var nio = new IntersectionObserver(function (entries) {
+        ioFired = true;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.dataset.run = "1";
+            countUp(entry.target);
+            nio.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.6 });
+      vals.forEach(function (el) { nio.observe(el); });
+
+      /* Rescue: if no observer callback has landed at all, treat IO as dead
+         and show everything. A recruiter must never meet a blank page or a
+         figure reading "$0K". Only trips when IO is genuinely broken, so a
+         slow scroller's count-up is never pre-empted. */
+      setTimeout(function () {
+        if (ioFired) return;
+        items.forEach(function (el) { el.classList.add("in"); });
+        vals.forEach(function (el) { if (!el.dataset.run) settle(el); });
+      }, 4000);
+    }
+
+    /* ── Copy address ─────────────────────────────────────── */
+    var btn = document.getElementById("copy");
+    if (btn) {
+      var idle = btn.dataset.label;
+      var timer;
+      btn.addEventListener("click", function () {
+        clearTimeout(timer);
+        var done = function (msg) {
+          btn.textContent = msg;
+          timer = setTimeout(function () { btn.textContent = idle; }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("atulrauthan7@gmail.com")
+            .then(function () { done("Copied"); })
+            .catch(function () { done("Press Ctrl+C to copy"); });
+        } else {
+          done("Press Ctrl+C to copy");
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
